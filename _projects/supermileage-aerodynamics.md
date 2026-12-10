@@ -1,13 +1,21 @@
 ---
 title: "Supermileage Aerodynamics – UBC Supermileage"
-excerpt: "Ultra-efficient vehicle shell designed for fuel-economy competitions. Aerodynamic carbon-fiber shell."
+excerpt: "I helped manufacture the team’s carbon-fiber vehicle shell using wet layup."
 order: 6
-tags: [CAD, Aerodynamics, "Composite Materials", Manufacturing, Solidworks]
+summary: >-
+  In my first year at UBC, I helped manufacture a carbon-fiber vehicle shell using wet layup as part of UBC Supermileage’s aerodynamics team. My contribution was composite manufacturing within the team’s broader vehicle-design effort.
+tags: ["CAD","Aerodynamics","Composite Materials","Manufacturing","SolidWorks"]
 header:
   teaser: /assets/images/projects/layup.jpg
-  overlay_image: /assets/images/projects/layup.jpg
-  overlay_filter: 0.25
 ---
 
-# Project overview
-During my first year at UBC, I was a member of the aerodynamics team at UBC supermileage. I got the chance to manufacture a carbon fiber shell using wet layup techniques. The goal of the project was to design and manufacture a fuel efficient shell. Carbon fiber was chosen for it's it's low weight and high tensile strength.
+## Manufacturing the team’s shell
+
+The team aimed to design and manufacture a shell for a fuel-efficient vehicle. We chose carbon fiber for its low weight and high tensile strength. I contributed to making the shell through wet layup.
+
+{% include project-media.html src="/assets/images/projects/layup.jpg" alt="Carbon-fiber wet layup for the Supermileage shell" caption="Wet layup was my hands-on contribution to manufacturing the team’s carbon-fiber vehicle shell." %}
+
+{% comment %}
+Ryan: what part of the layup did you perform, and how did the team inspect or
+evaluate the finished shell? Add a result only if you can support it.
+{% endcomment %}

@@ -1,0 +1,48 @@
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  margin-top: 1.75rem;
+}
+.portfolio-card { min-width: 0; }
+.portfolio-card__link { display: block; text-decoration: none; }
+.portfolio-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  background: #fff;
+}
+.portfolio-card__image--contain { object-fit: contain; }
+.portfolio-card h2 {
+  margin: .75rem 0 .4rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.portfolio-card p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.project-summary { font-size: 1.1em; }
+.project-media { display: block; margin: 1.5rem 0 2rem; }
+.project-media a { display: block; }
+.project-media img { display: block; width: 100%; height: auto; max-height: 38rem; object-fit: contain; }
+.project-media figcaption { margin-top: .5rem; font-size: .8rem; color: #494e52; line-height: 1.5; }
+.project-media--motor img { aspect-ratio: 1.65; height: auto; object-fit: cover; object-position: top; }
+.project-media video { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; background: #111; }
+.project-back { margin-top: 2rem; }
+.experience-entry { margin-bottom: 2rem; }
+.experience-entry__role { font-weight: 600; }
+.portfolio-card__link:focus-visible { outline: 3px solid #246c8b; outline-offset: 5px; }
+@media (max-width: 75em) {
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40em) {
+  .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-card p { font-size: 1rem; }
+}

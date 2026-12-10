@@ -1,14 +1,23 @@
 ---
 title: "Variable Boost Converter"
-excerpt: "High-efficiency DC-DC boost converter with adjustable output voltage. Designed from scratch in KiCad for personal electronics projects."
+excerpt: "I designed a 555-timer boost-converter schematic in KiCad to study power electronics."
 order: 7
-tags: ["Power Electronics", KiCad, "Circuit Design", "PCB Design"]
+summary: >-
+  I designed a variable DC–DC boost converter in KiCad to learn PCB design and power electronics. The documented work is a circuit schematic using a 555 timer to drive the MOSFET gate with PWM.
+tags: ["Power Electronics","KiCad","Circuit Design","PCB Design"]
 header:
   teaser: /assets/images/projects/dc-schematic.png
-  overlay_image: /assets/images/projects/dc-schematic.png
-  overlay_filter: 0.25
+card_contain: true
 ---
 
-# Project overview
+## Choosing a timer-driven circuit
 
-My goal with this project was to get comfortable with PCB design and learn about power electronics. I designed a variable DC boost converter, using a 555 timer to control the PWM at the gate of a mosfet.
+I used a 555 timer to control switching at the MOSFET gate. The schematic brings the timer, MOSFET, inductor, diode, and output capacitor together in a boost-converter design.
+
+{% include project-media.html src="/assets/images/projects/dc-schematic.png" alt="KiCad boost-converter schematic with a 555 timer driving a MOSFET" caption="The 555-timer output drives the MOSFET gate; the schematic is the documented design stage of this project." %}
+
+{% comment %}
+Ryan: has this design been laid out, fabricated, assembled, or bench-tested?
+If tested, provide input/output voltage and current, load conditions, and an
+efficiency measurement before using an efficiency claim.
+{% endcomment %}

@@ -1,0 +1,8 @@
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    {% for link in site.footer.links %}
+    <li><a href="{{ link.url }}" rel="me"><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.title | escape }}</div>

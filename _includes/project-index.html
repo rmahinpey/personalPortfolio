@@ -1,0 +1,6 @@
+{% assign ordered_projects = site.projects | sort: "order" %}
+<div class="portfolio-grid">
+  {% for project in ordered_projects %}
+    {% include project-card.html project=project %}
+  {% endfor %}
+</div>

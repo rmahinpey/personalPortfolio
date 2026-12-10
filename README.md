@@ -1,27 +1,41 @@
-# Minimal Mistakes remote theme starter
+# Ryan Mahinpey’s portfolio
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+This Jekyll portfolio uses the Minimal Mistakes remote theme and the existing
+GitHub Pages base path, `/personalPortfolio`.
 
-Contains basic configuration to get you a site with:
+## Editing
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+- Project pages live in `_projects/`; keep filenames unchanged to preserve URLs.
+- Copy `templates/project.md` for a new project. The `templates/` directory is
+  excluded from builds.
+- `_layouts/project.html` renders the opening summary. Place media beside the
+  decision it illustrates with `_includes/project-media.html`.
+- Homepage and `/projects/` both use `_layouts/project-index.html` and the
+  shared `project-card.html` include. Set a unique numeric `order` and a short,
+  complete `excerpt`; cards never truncate text.
+- Experience entries share `_includes/experience-entry.html`. See
+  `templates/experience.md` for the call format.
+- Use Liquid `{% comment %}...{% endcomment %}` for drafting questions.
+  These stay out of rendered pages but are still visible to anyone who can
+  read the source repository.
+- The legacy `index.html` and unused blog archives are excluded from builds.
+- Add verified contact destinations to About and the author links when available.
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+## Local preview
 
----
+Install Ruby and Bundler, then run:
 
-## Troubleshooting
+```sh
+bundle install
+bundle exec jekyll serve --host 127.0.0.1 --port 4000
+```
 
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
+Open <http://localhost:4000/personalPortfolio/>. Check the homepage,
+Projects, Experience, About, and all ten project pages at desktop and mobile
+widths. No deployment is part of the local preview.
 
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+On this WSL checkout, the installed dependency cache can also be used with:
+
+```sh
+BUNDLE_PATH=/home/ryanm/.cache/portfolio-gems /usr/bin/bundle3.2 _2.4.19_ exec jekyll serve --host 0.0.0.0 --port 4000
+```

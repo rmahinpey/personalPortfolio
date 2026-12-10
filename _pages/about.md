@@ -5,17 +5,15 @@ author_profile: true
 permalink: /about/
 ---
 
-Hello! I'm an engineering physics student at UBC. Engineering physics is a prestigious program that combines mechanical, electrical, and software engineering with theoretical physics to encourage innovation in technology. I've gained invaluable experience across many disciplines.
+I’m an Engineering Physics student at UBC. I build robots, mechanical prototypes, and electronics, connecting mechanical design with sensing, controls, and software. I’m looking for Summer 2027 internships in mechanical design, mechatronics, and robotics.
 
-I'm currently on coop at AbCellera as a mechatronics engineering intern.
+My [projects]({{ '/projects/' | relative_url }}) include autonomous robots, a microfluidic pressure-control prototype, and circuit designs. You can also read about my [work experience]({{ '/experience/' | relative_url }}).
 
-I did my previous Co-op at ScopeSys, where I got the opportunity to develop a functional prototype for their cLic technology. In my free time, I love to excercise and play guitar.
+I work with SolidWorks, KiCad, Altium, Python, C++, PyTorch, and OpenCV. In my free time, I like to exercise and play guitar.
 
-Here are a few technologies I've been working with recently:
+You can find me on [GitHub](https://github.com/rmahinpey).
 
-- Altium
-- Python
-- C++
-- SolidWorks
-- PyTorch
-- OpenCV
+{% comment %}
+Ryan: provide a current résumé file or URL and your preferred public email or
+LinkedIn URL so recruiters have a direct way to contact you.
+{% endcomment %}

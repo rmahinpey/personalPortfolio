@@ -1,6 +1,9 @@
 ryan:
   name: "Ryan Mahinpey"
-  avatar: /assets/images/bio-photo.jpg    # your image file
-  bio: "Engineering Physics student passionate about robotics, physics, and machine learning."
+  avatar: /assets/images/bio-photo.jpg
+  bio: "I build robots, mechanical prototypes, and electronics."
   location: "Vancouver, BC"
   links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/rmahinpey"

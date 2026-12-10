@@ -1,0 +1,8 @@
+<section class="experience-entry" aria-labelledby="{{ include.id | escape }}">
+  <h2 id="{{ include.id | escape }}">{{ include.company | escape }}</h2>
+  <p class="experience-entry__role">{{ include.role | escape }}</p>
+  {% if include.description %}{{ include.description | markdownify }}{% endif %}
+  {% if include.project_url %}
+  <p><a href="{{ include.project_url | relative_url }}">{{ include.project_label | escape }}</a></p>
+  {% endif %}
+</section>

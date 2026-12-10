@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="704" viewBox="0 0 600 704" role="img" aria-labelledby="title desc">
+  <title id="title">Fizz Ball door-triggered state machine</title>
+  <desc id="desc">The initial state is Idle. Opening the door selects one random outcome: Dead with 50 percent probability or Alive with 50 percent probability. Dead has red LEDs, no motion, and no drink. Alive waves, gives the user a drink, and continues PID face tracking. Each state persists while the door remains open. Closing the door returns either state to Idle.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L11 6L1 11Z" fill="#39464d"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #30383d; font-size: 24px; text-anchor: middle; }
+      .state-name { font-size: 28px; font-weight: 700; }
+      .transition { fill: none; stroke: #39464d; stroke-width: 2.5; stroke-linejoin: round; marker-end: url(#arrow); }
+      .divider { stroke-width: 1.5; }
+      .probability { font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="600" height="704" fill="#fff"/>
+
+  <!-- Initial pseudostate and the only three persistent states. -->
+  <circle cx="300" cy="24" r="9" fill="#39464d"/>
+  <path class="transition" d="M300 33V76"/>
+  <rect x="200" y="80" width="200" height="100" rx="14" fill="#f4f6f8" stroke="#687780" stroke-width="2"/>
+  <text class="state-name" x="300" y="140">Idle</text>
+
+  <!-- On door opening, select exactly one outcome. -->
+  <path class="transition" d="M230 180V230H100V386"/>
+  <text x="114" y="278" style="text-anchor:start">Door opens</text>
+  <text x="114" y="310" style="text-anchor:start">[dead outcome]</text>
+  <text class="probability" x="114" y="344" style="text-anchor:start">50%</text>
+
+  <path class="transition" d="M370 180V230H500V386"/>
+  <text x="486" y="278" style="text-anchor:end">Door opens</text>
+  <text x="486" y="310" style="text-anchor:end">[alive outcome]</text>
+  <text class="probability" x="486" y="344" style="text-anchor:end">50%</text>
+
+  <rect x="40" y="390" width="240" height="220" rx="14" fill="#fff5f5" stroke="#a63d40" stroke-width="2"/>
+  <text class="state-name" x="160" y="430">Dead</text>
+  <path class="divider" d="M40 446H280" stroke="#a63d40"/>
+  <text x="160" y="487">Red LEDs</text>
+  <text x="160" y="532">No motion</text>
+  <text x="160" y="577">No drink</text>
+
+  <rect x="320" y="390" width="240" height="220" rx="14" fill="#f1f8f5" stroke="#34735a" stroke-width="2"/>
+  <text class="state-name" x="440" y="430">Alive</text>
+  <path class="divider" d="M320 446H560" stroke="#34735a"/>
+  <text x="440" y="487">Wave; give drink</text>
+  <text x="440" y="532">PID face tracking</text>
+  <text x="440" y="577">while door is open</text>
+
+  <!-- The sole exit from either active state is door closure. -->
+  <path class="transition" d="M40 500H16V130H196"/>
+  <text x="104" y="112">Door closes</text>
+  <path class="transition" d="M560 500H584V130H404"/>
+  <text x="496" y="112">Door closes</text>
+
+  <text x="300" y="654">States persist while the door stays open.</text>
+  <text x="300" y="688">One random outcome per door opening.</text>
+</svg>

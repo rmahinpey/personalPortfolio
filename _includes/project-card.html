@@ -1,0 +1,9 @@
+<article class="portfolio-card">
+  <a class="portfolio-card__link" href="{{ include.project.url | relative_url }}">
+    {% if include.project.header.teaser %}
+    <img class="portfolio-card__image{% if include.project.card_contain %} portfolio-card__image--contain{% endif %}" src="{{ include.project.header.teaser | relative_url }}" alt="" loading="lazy">
+    {% endif %}
+    <h2>{{ include.project.title | escape }}</h2>
+  </a>
+  <p>{{ include.project.excerpt | strip_html | escape }}</p>
+</article>

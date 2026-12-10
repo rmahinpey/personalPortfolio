@@ -1,11 +1,7 @@
 ---
-layout: collection      # or layout: archive, either works
+layout: project-index
 title: Projects
-permalink: /            # makes this your homepage
-collection: projects
-entries_layout: grid
-sort_by: order
-sort_order: forward     # optional: displays projects as cards
-classes: wide           # optional: makes layout stretch wider
+permalink: /
 author_profile: true
+classes: wide
 ---

@@ -1,42 +1,45 @@
 ---
 title: "Detective Robot Simulation"
-excerpt: "Self-driving clue-detecting robot for competition. Designed CNN for image recognition, simulated using Gazebo."
-order: 2
-tags: [Python, Gazebo, "Machine Learning", Simulation, ROS, Controls, "Computer Vision"]
+excerpt: "I built clue-recognition and debugging tools for our autonomous robot simulation."
+order: 3
+summary: >-
+  My teammate and I built an autonomous robot simulation for UBC’s ENPH 353 competition. I owned the clue-recognition perception work and debugging tools. In pre-competition testing, our integrated robot repeatedly collected all eight signs in about 2 minutes 20 seconds at 0.8 m/s; the official run collected three clues before a collision.
+tags: ["Python","Gazebo","Machine Learning","Simulation","ROS","Controls","OpenCV"]
 header:
-  teaser: /assets/images/projects/logo-ros.jpg
-  overlay_image: /assets/images/projects/logo-ros.jpg
-  overlay_filter: 0.25
+  teaser: /assets/images/projects/image_processing.png
+card_contain: true
 ---
 
-## Autonomous Detective Robot
+## Reading clues from a moving robot
 
-**ROS · Gazebo · Python · OpenCV · YOLOv5 · CNNs · Computer Vision · Machine Learning**
+The robot had to navigate an urban environment, obey traffic rules, avoid moving obstacles, and read eight alphanumeric clue boards. Small, low-resolution text made recognition difficult.
 
-### System Overview
+I developed a YOLOv5 clue-board detector to isolate the relevant region of the camera image. I also built OpenCV tools for cropping, HSV colour filtering, contour-based character segmentation, and morphological processing. Erosion separated characters that had merged during thresholding; dilation then restored the isolated characters before classification.
 
-For UBC's ENPH 353 autonomous robotics competition, my teammate and I developed a simulated autonomous robot capable of navigating a complex urban environment while obeying traffic rules, avoiding dynamic obstacles, and visually identifying eight alphanumeric "clue boards" distributed throughout the course. The final system used a hybrid architecture combining learned driving, classical computer vision, object detection, and finite-state control. My primary ownership was the robot's **clue-recognition perception pipeline**: dataset generation, character-recognition training infrastructure, YOLO-based clue-board detection, image-processing tools, and failsafe recovery logic.
+{% include project-media.html src="/assets/images/projects/image_processing.png" alt="A clue board labeled MOTIVE and MONEY, with the predicted text shown below" caption="A recognition example pairs the clue image with the predicted text, making it easier to inspect the result alongside the input." %}
 
-<img src="{{ '/assets/images/projects/image_processing.png' | relative_url }}" alt="Image processing pipeline" style="display: block; width: 100%; height: auto;">
+## Training and debugging the perception pipeline
 
-<img src="{{ '/assets/images/projects/353_state_machine.png' | relative_url }}" alt="Finite-state machine for the robot" style="display: block; width: 100%; height: auto;">
+Clean synthetic characters looked different from Gazebo’s noisy, pixelated camera images. I built a data-generation pipeline with Gaussian noise, blur, affine transformations, skew, and other distortions so I could regenerate training sets as weaknesses appeared.
 
-### Clue Detection and Character Recognition
+I initially developed a custom CNN character classifier and later explored YOLOv5-based character recognition, which was more robust at longer viewing distances. These iterations included both model training and changes to preprocessing.
 
-A major challenge was building a perception system capable of reading small, low-resolution text from a moving robot. I developed a **YOLOv5 clue-board detector** that first reduced the full camera image to the region containing a clue. From there, I built an OpenCV pipeline to isolate and segment individual characters. The pipeline cropped the board, applied HSV-based colour filtering, used morphological erosion to separate characters that had merged together, identified connected regions using contours, and then dilated the isolated characters before classification. This separation between object detection, image processing, and character recognition made the system significantly easier to debug than attempting to solve the entire perception problem with a single model.
+{% comment %}
+Ryan: confirm which recognition stages ran in the final competition system.
+Did YOLOv5 replace the character CNN, and did HSV filtering, segmentation, and
+erosion/dilation remain in the final recognition path?
+{% endcomment %}
 
-### Synthetic Data and Model Training
+To separate model failures from preprocessing failures, I built a Jupyter test environment and a real-time graphical debugging node. Viewing intermediate images helped me trace the “fat letter” problem to merged characters instead of repeatedly retraining the network.
 
-One of the largest problems was that clean synthetically generated characters looked very different from the noisy, pixelated images produced by Gazebo. I therefore built a **synthetic data-generation and augmentation pipeline** rather than relying on manually collected images. Training samples were heavily modified with Gaussian noise, blur, affine transformations, skew, and other distortions intended to reproduce the appearance of characters observed by the simulated camera. This allowed new datasets and models to be regenerated rapidly as weaknesses were discovered. I initially developed a custom CNN-based character classifier and iterated on both its training data and preprocessing pipeline before eventually moving to YOLOv5-based character recognition when it demonstrated better robustness at longer viewing distances.
+## Integration and recovery
 
-### Perception Debugging Infrastructure
+I implemented a recovery node that compared camera frames over a short time window. When nearly identical frames persisted, it inferred that the robot was stuck and respawned it at the start.
 
-Debugging the perception stack became an engineering problem of its own. A bad prediction could originate from the detector, HSV thresholds, character segmentation, morphological processing, or the neural network itself. To isolate these failure modes, I developed both a **Jupyter-based test environment and a real-time graphical debugging node** that displayed intermediate images at each stage of the pipeline while the robot operated in Gazebo. This made it possible to distinguish model failures from preprocessing failures without repeatedly retraining the network. One particularly difficult issue was the "fat letter" problem, where HSV thresholding caused adjacent characters to merge into a single connected region; systematically visualizing the pipeline led to the erosion-and-dilation solution used in the final implementation.
+Our perception subsystem worked alongside the team’s learned driving controller, crosswalk and pedestrian detectors, and finite-state machine. A dedicated high-resolution camera stream supported clue recognition while a lower-resolution stream served navigation.
 
-### System Integration and Recovery Logic
+{% include project-media.html src="/assets/images/projects/353_state_machine.png" alt="Finite-state machine for the autonomous detective robot" caption="The state machine coordinated navigation and obstacle handling alongside the perception subsystem." %}
 
-I also implemented the robot's **failsafe recovery system**. A lightweight ROS node continuously compared camera frames over a short time window; if effectively identical frames persisted, the system inferred that the robot had become stuck and automatically respawned it at the beginning of the course. The complete perception subsystem operated alongside the team's learned driving controller, crosswalk detector, pedestrian detector, and finite-state machine. A dedicated high-resolution camera stream was used for clue recognition so that signs could be detected earlier and remain visible for more frames without sacrificing the lower-resolution stream used for real-time navigation.
+## What the official run exposed
 
-### Results and Engineering Lessons
-
-In pre-competition testing, the integrated robot achieved repeated autonomous runs of approximately **2 minutes 20 seconds at 0.8 m/s while successfully collecting clues from all eight signs**. The official competition run ultimately exposed a separate system-level weakness: additional computational load reduced Gazebo's real-time factor enough to alter the behaviour of the learned driving controller, resulting in a collision after three clues. While my perception pipeline was only one component of the overall robot, the project taught me how to build and debug an ML system as an engineering pipeline rather than treating the neural network as a black box — from generating representative data and designing preprocessing algorithms to creating diagnostic tooling and integrating perception into a larger autonomous system.
+In the official run, added computational load reduced Gazebo’s real-time factor and changed the learned driving controller’s behaviour. The robot collided after collecting three clues. The difference from our eight-sign practice runs showed why integrated testing needed to account for simulation timing as well as recognition accuracy.

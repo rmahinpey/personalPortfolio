@@ -1,13 +1,25 @@
 ---
 title: "CFD Research"
-excerpt: "Computational Fluid Dynamics analysis for aerodynamic optimization. Research focused on mesh optimization for Kármán vortex shedding."
+excerpt: "I studied two-dimensional cylinder wakes using custom mesh configurations."
 order: 8
-tags: [CFD, "Numerical Methods", "OpenFoam and GMSH", Simulation, Aerodynamics, Research]
+summary: >-
+  At the University of Calgary after my first year, I studied computational fluid dynamics through the two-dimensional cylinder-wake problem. I explored custom mesh configurations for Kármán vortex shedding as part of a project comparing computational methods.
+tags: ["CFD","Numerical Methods","OpenFOAM","Gmsh","Simulation","Research"]
 header:
   teaser: /assets/images/projects/cfd.jpg
-  overlay_image: /assets/images/projects/cfd.jpg
-  overlay_filter: 0.25
 ---
 
-# Project Overview
-After the summer of my first year, I had the opportunity to research some methods in CFD at the University of Calgary. The goal of the project was to compare different methods of computation for CFD. I started off by learning about PDEs and numerical methods. I then spent an extensive amount of time studying the 2d karman vortex problem, and using different custom mesh configurations. The term ended with me learning about GPU based CFD computation on nek5000, which is a SEM based fluid solver.
+## Studying the wake with different meshes
+
+I started with partial differential equations and numerical methods, then worked through the cylinder-wake problem using different custom meshes. This gave me a concrete flow case for studying how a computational mesh represents a wake.
+
+{% include project-media.html src="/assets/images/projects/cfd.jpg" alt="A simulation visualization of alternating vortices behind a cylinder" caption="The cylinder-wake visualization shows alternating vortices. The displayed field is the z-component of vorticity." %}
+
+By the end of the term, I was also learning about spectral element methods through the Nek5000 fluid solver.
+
+{% comment %}
+Ryan: what quantity did you compare across meshes: shedding frequency, drag or
+lift, a field-error measure, runtime, or something else? Provide the mesh sizes,
+comparison method, and one supported result. Also confirm the exact solver used
+for the GPU-computing work before describing its GPU implementation.
+{% endcomment %}
